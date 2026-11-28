@@ -1,0 +1,31 @@
+{
+  "web": {
+    "port": 8098,
+    "bind": "0.0.0.0"
+  },
+  "matter": {
+    "url": "ws://192.168.200.20:5580/ws"
+  },
+  "mqtt": {
+    "host": "192.168.200.10",
+    "port": 1883,
+    "user": "",
+    "password": "",
+    "tls": false,
+    "client_id": "matter-mqtt-bridge",
+    "base_topic": "matter",
+    "retain": true,
+    "bool_format": "true/false",
+    "json_topic": true,
+    "republish_s": 300
+  },
+  "devices": {
+    "n1": {
+      "name": "Wetter Balkon"
+    },
+    "n2e3": {
+      "name": "Bad",
+      "topic": "eg/bad"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Matter Server (Open Home Foundation, matter.js-Version) – der Matter-Controller,
+# an den sich die Matter-MQTT-Bridge per WebSocket hängt.
+#
+# Läuft auf einem Linux-Rechner im selben Netz wie HomePod/Apple TV
+# (z. B. Raspberry Pi 4/5 mit Raspberry Pi OS 64 Bit und Docker).
+#
+#   cd matter-server
+#   docker compose up -d
+#   docker compose logs -f
+#
+# Danach in der Bridge eintragen:  ws://<IP-dieses-Rechners>:5580/ws
+# Unter http://<IP-dieses-Rechners>:5580/ gibt es zusätzlich ein Diagnose-Dashboard.
+#
+# Wichtig: Host-Netzwerk (mDNS + IPv6 für Thread-Geräte). Docker Desktop unter
+# Windows/macOS unterstützt das nicht vollständig – deshalb ein Linux-Rechner.
+
+services:
+  matter-server:
+    image: ghcr.io/matter-js/matterjs-server:stable
+    container_name: matter-server
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./data:/data

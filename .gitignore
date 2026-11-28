@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+build/
+dist/
+out/
+*.spec
+config.json
+config.json.tmp
+matter-server/data/
